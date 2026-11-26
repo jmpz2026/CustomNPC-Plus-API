@@ -196,6 +196,28 @@ public interface IDBCPlayer extends IPlayer {
     int getTP();
 
     /**
+     * Returns the full TP (wallet + DbrTpBanco bank). Can be above Integer.MAX_VALUE.
+     *
+     * @return Player TP total
+     */
+    long getTPTotal();
+
+    /**
+     * Adds TP to the total (goes to the bank when the wallet is full).
+     *
+     * @param tp Amount to add, ignored if not positive
+     */
+    void addTP(long tp);
+
+    /**
+     * Takes TP from the total, wallet first and then the bank.
+     *
+     * @param tp Amount to take
+     * @return false (and nothing taken) if the player does not have enough
+     */
+    boolean takeTP(long tp);
+
+    /**
      * Sets the gravity for the player.
      *
      * @param gravity the gravity value.
